@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+\<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
@@ -102,6 +102,18 @@ table.bt td{padding:8px 12px;text-align:center;border:1px solid #e0e8e3}
 /* TRAINING CONTENT */
 .training-block{background:#fff;border-radius:10px;padding:20px;margin-bottom:14px;border-left:4px solid var(--t)}
 .training-block h3{font-size:15px;font-weight:800;color:var(--n);margin-bottom:10px}
+/* VIDEO LIBRARY */
+.vid16{position:relative;width:100%;padding-bottom:56.25%;height:0;border-radius:10px;overflow:hidden;background:#000;margin-bottom:6px}
+.vid16 iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.vid-cap{font-size:12.5px;font-weight:700;color:#2c4040;margin:2px 0 16px}
+.vid-quiz{border:1px solid #e0e8e3;border-radius:10px;overflow:hidden;margin:6px 0 16px;background:#fff}
+.vid-quiz .qhd{background:var(--tl);padding:9px 14px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;color:var(--td);font-size:12.5px}
+.vid-quiz .qbadge{background:var(--t);color:#fff;font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px;letter-spacing:.5px}
+.vid-quiz .qbody{display:none;background:#f8fafa}
+.vid-quiz .qbody iframe{width:100%;height:520px;border:none;display:block}
+.vid-quiz .qfall{padding:10px 14px;font-size:11px;color:#5a7a7a;background:#f8fafa;border-top:1px solid #eef3f2}
+.res-link{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #d8eee9;border-left:4px solid var(--t);border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:10px;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.res-link:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.09)}
 /* responsive */
 @media(max-width:700px){#sidebar{display:none}#main{padding:16px}}
 </style>
@@ -109,11 +121,15 @@ table.bt td{padding:8px 12px;text-align:center;border:1px solid #e0e8e3}
 <body>
 
 <div id="topbar">
-  <div style="margin-right:20px;padding-right:20px;border-right:1px solid rgba(255,255,255,.15)">
-    <div class="brand-name">GeneID</div>
-    <div class="brand-sub">Sales &amp; Marketing Hub</div>
+  <div style="display:flex;align-items:center;gap:14px">
+    <div style="background:#fff;border-radius:8px;padding:5px 11px;display:flex;align-items:center;box-shadow:0 1px 5px rgba(0,0,0,.28)">
+      <img id="brandLogo" alt="GeneID — The Future Today" style="height:30px;width:auto;display:block"/>
+    </div>
+    <div style="padding-left:14px;border-left:1px solid rgba(255,255,255,.15)">
+      <div class="brand-sub" style="font-size:11px">Sales &amp; Marketing Hub</div>
+    </div>
   </div>
-  <div style="color:rgba(255,255,255,.4);font-size:12px">Your complete field resource</div>
+  <div style="color:rgba(255,255,255,.4);font-size:12px;margin-left:20px">Your complete field resource</div>
 </div>
 
 <div id="shell">
@@ -161,11 +177,7 @@ table.bt td{padding:8px 12px;text-align:center;border:1px solid #e0e8e3}
 
   <div class="nav-section">
     <span class="nav-section-label">Sales Training</span>
-    <button class="nav-item" onclick="showTab('sales_tools')">💬 Sales Tools</button>
-    <button class="nav-item" onclick="showTab('objections')">🛡️ Objection Handler</button>
-    <button class="nav-item" onclick="showTab('competitive')">⚡ Competitor Analysis</button>
-    <button class="nav-item" onclick="showTab('meetingdeck')">📊 Meeting Deck</button>
-    <button class="nav-item" onclick="showTab('training')">🎓 Training Modules</button>
+    <button class="nav-item" onclick="showTab('sam_onboarding')">🚀 SAM New Hire Onboarding</button>
   </div>
 
   <div class="nav-divider"></div>
@@ -174,6 +186,7 @@ table.bt td{padding:8px 12px;text-align:center;border:1px solid #e0e8e3}
     <span class="nav-section-label">Rep Handbook</span>
     <button class="nav-item" onclick="showTab('handbook')">📖 Handbook</button>
     <button class="nav-item" onclick="showTab('resources')">📞 Contacts &amp; Resources</button>
+    <button class="nav-item" onclick="showTab('links')">🔗 Resources &amp; Links</button>
   </div>
 
   <div class="nav-divider"></div>
@@ -192,6 +205,7 @@ table.bt td{padding:8px 12px;text-align:center;border:1px solid #e0e8e3}
 
 <!-- HOME -->
 <div class="page on" id="p-home">
+  <img id="homeLogo" alt="GeneID — The Future Today" style="height:56px;width:auto;display:block;margin-bottom:16px"/>
   <h1 class="ph">Welcome to the GeneID Sales &amp; Marketing Hub</h1>
   <p class="sub-head">Your complete field resource — products, pitches, pipeline, training, and templates.</p>
   <div class="hero-grid" id="heroGrid"></div>
@@ -222,15 +236,12 @@ table.bt td{padding:8px 12px;text-align:center;border:1px solid #e0e8e3}
 <div class="page" id="p-kpis"><div id="kpisContent"></div></div>
 
 <!-- SALES TRAINING -->
-<div class="page" id="p-sales_tools"><div id="salesToolsContent"></div></div>
-<div class="page" id="p-objections"><div id="objectionsContent"></div></div>
-<div class="page" id="p-competitive"><div id="competitiveContent"></div></div>
-<div class="page" id="p-meetingdeck"><div id="meetingDeckContent"></div></div>
-<div class="page" id="p-training"><div id="trainingContent"></div></div>
+<div class="page" id="p-sam_onboarding"><div id="samOnboardingContent"></div></div>
 
 <!-- REP HANDBOOK -->
 <div class="page" id="p-handbook"><div id="handbookContent"></div></div>
 <div class="page" id="p-resources"><div id="resourcesContent"></div></div>
+<div class="page" id="p-links"><div id="linksContent"></div></div>
 
 <!-- CASE STUDIES & TEMPLATES -->
 <div class="page" id="p-casestudy"><div id="casestudyContent"></div></div>
@@ -243,6 +254,7 @@ table.bt td{padding:8px 12px;text-align:center;border:1px solid #e0e8e3}
 <script>
 var T='#0a7c6e',TD='#065a50',TL='#e6f4f1',N='#0d2b3e',G='#f0a500',W='#ffffff',GR='#f7fafa';
 var P='#5a3e8e',GN='#2d7a4f',O='#c05000',R='#c0392b',PK='#b5436a',HS='#ff7a59';
+var LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbgAAACPCAMAAAC/HD4gAAACQFBMVEVmoKuw0diOrbOttscecJHl5OUNY18tiVUTmJdifqcRPoIAXyVin3x9qsBMwLN90Mafx7HAv8L+/v4IRIYLcToBO4IBN3sHbTcHpZYUSogFQnzJ1OM4ZJuoudK3xdoAZyzn6/Iah5YbVoY7d4nU2+ja5OtoiLMoWJQ4aYRVeah5lbvk6OqVqsjr8vQ3howTlZcLmpYhZIyLo8MjVoshdJMde5TCzN0yXZaitM5EbKIKSpFEapwCnIxlhK0ia5E5aKHX19i31MOEncEok42Ftpqcs8vHx8gXeENLc6WVlZfCzuC3t7gQcz6lpqdWm3SpyrcUTZGDmr0cUZOwzrwALXQAoI40iFmx0L4USH0UlYrK5uVxjbam29bV5twUp5jG2dZIlWmYwqrp8uwXZoshTYkqg1Jbg6sniIgreIRpxbt4ycOz4t0IiJEAKGnC2swANWwpsqQ1tahion6twtba8O4ajIZpp4SxvtTd5vAoWngihZgmmpN8spOI0sqRvaOU082W1dHL4dUhfEo6iJFLvLFdgbF0rIy75uE1lJI6ppu22NoxWYxBd41HqadbwreJoLyNu6GmwssmqqJHs6dXiZtVurVryMB8mcDc8fAxkY5boHlWqKlrmLVluLR6p7R4t7Z4xLyFy8edstCYysqurrAOZYkLeo8mp5o1Y344eJo3qaJKg5RSeJhWtKpjkqOHucOu0L0Sbj0Zc48draAuYX4mgE4tlqEyXn09jmI2mKNIdZdBjmFOlJtQbZxbfbBakKV3/EM8AAAeE0lEQVR42u2diXvbxpXAlaTn3ktohoIAgrAMkCJF2hbZkJIoRZFsrVRFtQ7Ltmr5iG/H8dHESZw0h2Pn2DRn0zTNfTW972O31/b413YGwAzeAAMSlCjH/D68NokNEiA5P7w375pBTyqRrpSeZAgScIkk4BJJwCXgEknAJdJl4MrlZMS7EtxDDzyZDHlXmsrD42/YyaB34xz36v6jtyWj3oXgHjraN56Yy270Kj8ZT8h1Zzjwjb6+/Qm5LgR3/35C7ulk5LsvAH+2j8j9ydB3HbhDFNzRJCroOnCp+8YJuQeSse86cG8fJeD235cMfreBS52nKjeeTHNdB+4hqnJ930kyzt0Gzp3lxhNj2XXgHqIa17f/UDL+XQbOVbm+Z5Px7zZwtqNySRjedeBSzzoqlwRzXQfu/kTluhMcLRJscpaz5zOlUqU0YmhmAu7myZP7HXL/vUFopUJdVRCmgpSV0be0BNzNjQje3Mi5xpyCEVJ8QQjrmQTczZE33VnuobZPrI0K0DzB6LkE3E2Rww638X9v97yiDBuRMTRpJuBugpSdhGXfN9o7y2xgJUrQaALupoRy7izXVkQwlEdKtOBSAu4myNNODN5WXc5syk1R8rfGoB7ct29x38GD5D/7DvpHr+87uG9xcZEcO7jPeY3K1LEjJ7oNnJf2+nEbpzQEbsiJBQSVuyVcy0vZdDabTff2kn8v+Fi+6Bymr2TZn5x3ffHAvc/vG+oicKkH+toM5XJwfsNYzxVzukAO524FcMezs72uLKTv5UdPsIMhoRRn9y5+JuDKhw5/+vEHv3zlW1R+9sobv7zv/LXDh1q4+m6JYP/34n5IBgueyLxzsCTooH4rgHs+y4j0Zp/3LWW6N1IWyHvTp/ecuLngyi9+9N4Lux/++te/Tv9hMj4+vnPnj9+479qhcvOAILZfaeYhoiI7XIE4V26Fqvq9PqKsr0eL2d5msrDQm71x/OaBK3/63gsPP3x29+7HH398927nP4/vdLl50nf0gfuu2dHJk76+mPXUdUAIr/vHIU/1FgjlyjcAj+thPYxml87uPXFzwB366IWzZ3e/885uJo6y7f7WK7/84L6PP/74PJH7Xn3jZz8+evSNaxJdcBPN49difZYF57IGnPngNHcLtGsecYxkmkhvevaETA+j0WVP2zcBnN1z9uyOF95556xH7eGHd3/rg09elNnG8qH7Jd/oVTeSe7Vtz0S1wAsl+MKjnz24xTSdsVx6vm+SOu2Cc4A2Ubob9paDu33H2R1UGLXHe661eb8/2cYkZ6tA4aajfBb5HGdamqZZduz5z9Zq81ZTo1u23UvK3rQnvcCnuEcEPXSxCeAWuB/D/nBgi8HZfz33zDMOuLO7iWuy+73D7fsFXjX16NtxUpQ+HrQijJeBmnmV2vRcXlVofnMsr+cMOYZy2Sx717Qrc/kx+n61EZGHMTM5/ZSn4FVJQWkv8E2OQz1MpwE8V2ggNyuSyz64peAMT90ccg+f/WhDc4vnnYzHieSAC4KXxSiBg1OVQmCMKzpCflKaxOv1GfEdep5ItVrN51WqxlZOZTE9Ce/zEs5abgVckRBGeuBdp31w6Uv86BNZRqw3u/fI9evXjx07dmlq8Yl7Z7O+tqUpv/TUFoJ7nanbjh0v7D7bs1GXwPNOYiy6ykAPxBJeKmGnoEqHMxCAl07hUIoMj0J11QCCDDlBFVLYCAXJDRVwKMmN/NDEUdkF3xDODkHfhJnJ7H8Il3zqQJZxcxEe2Dpwr5/b4evbCy9uPHeyP24IXvBHGM+JL5X00UajMUqlDlNeQ3PSxCaul+WOjQ0/RB5eZJbkl5wA75kCCndA0EMGJn0smGpZ4HY0EPx1GNyLkFvPJmLeN53cSd+/tQ6+oWsyEuva2qmIhDT6uyyUQHVTD1eMRDeoiGOUJfb48VrQN/Fs5WxoxC79Fjos6f/bInC2j+2Zs7/ejOfsJr1idOmVAAQ1VkJWUyMLCdg3gH6qExVGcYsS33p0KRB4s+8C1XlKiBE8dFkJl0uic3lka8D1bOfgzn26qZDnvAvuS+V2LGWscqm9JE5DAjjuwgyp8E0yIlX/khWxNCHeC77PcwCozhT0TVxTmYZ66Mu3YV4lu2dLwM2c277dRffMuZnNxapPjseLB8orUdYrSupgYLEyUBUGms9cRggWipzkoHuEkFpVoZsC7gXfN0kD32RvmsfeWWlGEviivdl7twKcvd0Rx05+tMkkw9Mxs5VwgHGtvTQLVovEC7WKkA67xHRAb7CqBiwsByckAPSMmTIN2EWRF3wT19NI/0mSN5H4Jl4tCGjq/24FuA/PMXDn/rrZ7JBXH9jfKpArAq99IIYzBGPyvBXyLLh7I7iRWM0ZQ6Z9FSqr/2kFHK76TUoAM98kLcmbuJHarDSRPDTLXk/HmuR6Nq5wO85tepnU4f3x+k5GAYhCjOuC8mreDDumuCIpLKBJK+zBorzkVniffcz3UTi25HmTNLSJv0n78fW9zYpBrjWNEYO3De7D4e0eunO3pzqlcbe1EQzEaAgCPiia50cn/QxKMVxwQHpZUm7gMSNwP/20mgbScCzzdcBLL9P/HYMxQtpjJ/VNiDwCbGX2eMfBmdu57BjqGLjD8ac4FKPZ3G8pgqmUuRC4iHQMNKrhd4JsihX+Wk7eJB2q6ezNulYwnY6EsgeCe6rj4F5nCrf93Iebr4BcG48FDga+bNIpazQ/L4oVKhdAzHM4mOxcR9JuFejZZIK2GkYjVpj7lJ+SDNR0+OFL8h/peiee47mn4+B+NcjBHds8uE/igQO5K8RsV0WS5igER1mIn30nkM1xYOrEmjRo9AqzFpLmbUCmk2UF9oBc8iNC/pIVBOS+CWttSMcN5NoEV36ZW8qfb54by5y0ck5klYFwXpFNf3CUS3ID6g6+uRR2QsQ3ssNA5WH2EhjQPLSJ6aBNnEr74KJSyItZ7lNuAbhjvsJ1oj/s2f1xOvQ0OMUZodH1xdWaabmlBJi8nFcNED4jNYDsMGAOM9y+1nOP5YDUJnp5EQfnvzQD5+ZWtgDczLCnci+fe70D4L4RKwCHPoRqh2Hyu74cjAXqEfitYA4LqmYmdBicyiMJcTJkVtqJxsI28UEALsrvOJ714oUt8Sp7mMa9vL0DU9zbHrcWa61A+I3ZnT2DoxLCNuwpoh6L68RY0yFzV5CrJvy4+aAO4xJwhuohPzXCJh5I83aTyBCNzo48nbnYaXDf5aZyewf6qbzWhb6j5bjhNzdpOckUVwwVElh2GSGhaq2HrG21LP04tRw8Ai+NwtHlU1neV5LdG8qKUFmICqIezILsyrFOg3uZg/t5B1pPz/fF6haCvkklFE37r12J8lrk3iecy+ak0b7XBQjj/6gVXl7288G0D26PxDdp0gsE2/dmhzoMbmj7ICP33Q5Mcd7igRZL+C1JKc0ckIyeHUpjRYBbDs1loPlgPnTYaHkrcF/TzZu44KaAb7Lg+Bz06IMRv/LELKicn+50ktkeHGTkOgDOZlPc92L7JizONXB/cDQ9A6i1HmWP/jqWrvIpiW0oqSaF75DxHZrl5i6d9hPF78bwTS6lfUsJrGyHwGkc3OA/OmcpW+zQDN17Fi6Z1OkgAkfZnf5KuLV6uIZoEkvbj54Lhd+jrY3vRHD0Ba3x8pe9TfImYsar44XUY8OM3OCvOhcMtAjjgB+CGoHXQP7Em/4mcGABnSD0gOeZgpkL3SUtwXq3CaziKigk9CNWSyBtFfJN7Fm//y4qbyJMcdmpjoP7n0GPXAfAHe5r36mcCLwGWxpc/6AORrmuS2SyvuxZW/9UsGGDHXJioPFVdblYwDP0wD0h+CbMXYzyTY74E5ysm6iD4M50zDVp1SsEncrXIusAnn8Aukiw2vT3h5XVkSuhYHtG7sTI5ABonlwEVnCBZSEjfZM92famuDbBWYODHrnBTTsnrG2hb/x8/GLcSKTD6RlAI7r/somyGvLw24gqFkQ53TxvIhSx5T3pok95g/ekpLeir9IeZOQ2Da78ew7u/rajAVl2aiLom6Dm6gE6FFRbWonwnJgGjuqhDsqU3DeR96QHFA72GJU7Dq48yGWzxYFXGbe+35c3XEXNhcotQD1QU/UAzT/CUhFQGqiHzHGLXR2+zRd/Q3PHp6/IfhOiqmxpFj31+VTHwaV+wcH9ZXOZE+6ZtIrixJXfWuQUh6xAtbSFehhyl0cL+SZw1vxL86/6oO+FAI/+oLwnHcq7abDgIE47bNvgJh7jxnJTjQuHfG6tdl0Q0slWlKVkER4wgAOgcmZmuHjsp1uXBiqh0sA6NOEj3gVHRoaEXLJbmJlqwzc5nv4CcE0eSW0BuNc4uMHNJJnfPupza9V/DiNqrEUGCl5dZSVcSHDTIUxWi1GBhJtOQcH8oxFRlx1d9aJEzL4V7IVdsKW+yVNNp0bXPbG3AtzrHNxPNlHWeeg7u3xwrR5JBnsUROdEaJNdDmWIoVM5p4wFpsm8fEnOZDC+SI3InUrgM00KANKSdTp8jpNF1lO9YMEjjP86Cc7+IwP32MafmHkIcjtabkfjShEzHENqy7rCobnD+dC4Q9/EDLssJbm74ycweXD3FFin827QN4ms6Rzv5cFfOl4TcxS4IaO0Xmjoul7X9UZhovjaiOEviP7FMAN3+4b9kp27fEvZIogLgoOZE5jcYuoBeczJvE8WI4xgaYOXEe77koODqq3Bilqo2+cg1yeZb3Jkb1pYGh5vOaoEnF1pqDgglzFeqzZyJcpvhtnKxzbac3J+166ju3bFVjjRqwRWrYgk6Xm5k6+F3ZuIqLoS7lMvSfsW/E/359IDadk6nT1Zv+sumBI58vyCOL/FSS/LwNkTFFQ/FUXpB+IS7Ff1xtpjj/3xJz8h5DYG7sXv7Nq50+cW43GpQjWM2z+zgGWbeME0Sz9zQcGee/x8HUldVeCysMkwgyTW1+Bzps+dbdbl2DzBN2EKJfomR47vXcimwf4ZMZNdEnAllULDDjYRnI+P/EdVB6rV4ZetDcxub+7aRbDt4uRi7JRhi5WvOcNMmdq0uFjbH718GOYQWGnKzBqcy+SdeTzYFgp8XkN7RjZDeut00oFK6GlgKvfu8eT5R+49zZrS02yOm42zvEoGzpk0+h043EwqHCFTRQqOyMDAgF4oZrQ24vDDr+xy1A2Ai7PLqNiIh5CaV1Go6GaFM1aKsm7T/dL9hVNjaF0ylxWkNwlfXCI0LqgZk2684J89ptzm5016JZpzBCzuTvPdDrNgqwXfoWyDGwRHubmILmJVLxQKv2jUVezz4uJxGxhQ+/sH7porzhyLEYwfOv+zCxd27hTA7Yq1p1AOh9p0QssQudYsCzvsqfk8XO+G85LiLFwoCSN6fljYWRGpdWGRJPBs4Dod36dfzEo3phH3PZTPgDHBjVx0sSi4f8Lga5OskQl9jcLzLafCNI4YzGrVITj80zPFGSNq657yoU97/uBSY9xccPGeIFeLLkDXcXDtlSVSRuIOlzx+h6vd5KUBf22HuIRYXJYMo/wDfhgH8vtPZHvhtjSR4NLpJ1IbAmeS+Y38j/xfD05eQ5mJKlS8Na5yLrzhYfePJ7/yuTPv/+vMlSsvaodsKodevHLbr3te+cO2Cxe2EQmRi7m+Lqp1AJfY+PvqkSpEti4g4D7m5aWBUSTZzq1JkxeqmmJNx4uz09dDle1IcF78cGMqtTFwJZdaP27Ib/uiz25tDYDz0A0P33XX8EkiP/zhD0+evJPJj370o89t82TnTkCOGsrDMb9jRP8Pcc6rKKQ1VnRnyFX/TfJdpECTAjwc2caC87YscdWbvgEKbXwJcZSZdOA9ciK1QXAN7BhDvBa5+Vht4hQ1mYoLTiA37MpdRL7iCaG2bds3qQTAMYXbdS32l5SNHFIyPD7D/bZ0nhIHWZOnknPS0gA602yW9TS4YAZLap5T6XsZx8RNg+Q7+6b3Xm/bQe/xLaXiTHBNq4+ZAvFW1lSRmw8uSO7ObYIIGtcGNydHHMCAG5Y//vgl+OYRRdKerqzD+bQoTxyPyLsZaCdfeCMoXBXXxu5N821KQr5JtBBHc/bBjaR9e/ik7oVqLfY0GKroxJ6K4IhzEgZ3ZxQ4io3863BbX3O+gf2xwxi5T9KZuOiGLIEeIquAwB5etLNLzYnz9iTiD1SCtdkJL+FPXxHH4aoevKReCXhWB1hNLf1b4Js8n11owiybvrF38UQqtQlwNewE3k0spW9Q1qsUHQQXtpV3SsBt88CRf462/RSrWq6uuj7dqUbRG2zNqNXmNU2rBb+0VZmrKi4BpdpYvxp8Xatp8zUi8+RseFqtZtTI9chr86EEzjp9fJbTjafm54qh148QCuleN1ADvbAH/hnucZglZpF5KbOn/7T325c2XI72wblTXDVWB8NIIWAsh+XkpOB27hp/dkPf17RqhqFZ8c4tW5phxH97vM93LyktmA0t7js4NXVwcXHx4G+Agzi1OOXIwYO/2ec+JuIgEXLg+iZX0PeAnEFscM50sNbUVjbVuKdTiWxWuFdZxa7Gxb1BX7pM4gLPNwF+5TADFzHJEWzfSx7c3klwBdc7WYu7//vyRRr39RNw/VDjhqMnOYLtwoXHz9vJoHcU3IgLDsd9ZqVF43GKbq14Rh8Y+MLnBk6eDIUDENyFCxd2vvJ0om2dBleuUvekjSd56W4R4TImOmobpffP/PSukycHTjryuzvvdOCx6PvCly5s+/ObTz+ajHfnwdHiL9W4Qtwzi7jfLY9bvtdlvP7rD9//R88zP3U17ndU5775zT+/98EnhxMLuVXgyo57gmM/5MS47CUvZUjKJs0xazTZnBjHLQbnzHJEi+I+gs1yuxnwmpmM4mcLzs0zx7aVZtWxlZerHfkeWl3XJ4l4a9gmJ/NOGksjf5lv+2JG3b2Id7GmVto0O3njZfL+59KP1vOVlufYul43NgVuyG05idtL8pLjVV5udAYc8ld8gu46cngDT2EsrSrRjykIzNTqUqOD4GbAz0AxH0VoC1s6bwScu0gztOozSgYv0/Tm5WKnwCHW4+Ku0HUKYpoytgFwGTSmsIdIINw0wjmDUb6j4NzP5Q8CRa2Hx1LGUGZz4FLLzjQX0wFsuBp3tSO/2MxcMa5mMiUF44KRuZLJZAwPHDI2AE5By/4yj2buUQ4pnXzKo+184NUiJqpm0B+RsWKAUzYNzin8x1W5QQrucmd9E1PtFyqCGg4tZoxz3+PQgqxocKjeec9hHrdh4TsCznFQcKzCHg0fcD8udvQX2+qYYFw2NsdRcLV4b53AyhY8V9VAY+j7Nxec+VJk20nw8/q3IBiwVXFW0NwfZRoZI1gG0YghsqJNZS2uxo1NxlOiGf+KZi2TqZlNwQX9DfILMiEjYBn0mCV2wZvzmRFDaxtcaugUjpf3ylCFu9jhZ90TcKKpdOa44hLCSBU6PEqTjg8j96NHJODM0Tp7ZFKprruPtMpNjq7QLTAm667TXtC9rTRIGDLJmt1y9XoxZeT99iEzt6IQtyO/bjYFB/cZsAoqdTLzgnnSRsmErug1E3qVWmHJcWuqbENVSx/V2WnL9VFdiwJHxg4razFCgjPEqF7s9GPEHw2CoyMw57rWCDyGiszFhCXhI7VIUnAKWvViquIqVpxBz7sXxmjVddrziO3OdwXzngYd4VyNurve6h+L3NnOebhqxwRnqOyUum83DBqyECdUKamYg8tg7EVEfFfiFcSLpJPkfjEjwaUscqHWxtKkbbLF1JaDI18brxRyDaSoqzyYLWIV6ZU7JmgLuBbPVA4tjSHPPFSQt+qnUHXaIap1L0zWFZRjI7/ELjypKAWdKoE3JnlikQql0ihSo0dJBGeriJ7ymo5Uf5Nok1q2fG6iisH6LbqLLWosl4orYytomRnzJS8SLefHlLlUNLiUpsZAMnFx7W+11NaDo5sP0tu0hPx+ZQt7Hf+G2PoPwIV80SEyewbBpcpiOJAH4LjGTdK7Y6WiWWxb2TFlxFV6NXIiFcERB8j96OfQEp/NKlh1v/oZ5MdxJbTkTvHWEtFO9mNU72Ua61aagXN0rpWfc9XYiiKNHQaHTrkWso747VpEbA8SYjIlWfERrCAJONZyN438kwg4Pxy4SwaOrvUBja95dv/YylhkdC2AM1V2iknGlf2GUb7Yj+gcA0cQq+xP2Pvd9HT3W30f9qTJJymic6qV+gxEAo79vYC5e1DnyleSRmw0HMgzcZ59KoIDtHMYxHF6BDigvjSwvMImPzQaB1zGD2mID+t9su3biqL/+iRmixHId8z7iHV2k+VTzcHRGbg69NmAk4UD3hDrfnJvmc3wsnTRiLBkJ8dvCRk4GIBLTaUu5FbonWJxBynfBFzGn5AVlv/NEFNosOwi893Bm6cnvlxiNMfYxYlxdtc3kDsl1wpcyqpe1G8FjQPg+ADOI54H06SxC+1wZjseYs9jjGMq8zwnLMxx8DlMOawMeH9cR2MrZgxwcxid8v5YQ+zrlohvY0QH4HYerKz0bk5iM8EEFunPD710sXBrmMoQuAzNBM6U7iiVSsXQw6U9jcOlmnGb4YjdBjiZxgngniPnVkpUZho48qmfgqnUfaW2+e4BVA01323KiMF6jsQPbI5z7qeie1Gwsig6EDMbnwG5kKmUgSut9nsbftI0vARcBoefnQRMZaU9cAiCm0N8s1FhLVYTcHUQu3NHI+ebXHMAgrMqcyRywyoAR77jqPu1G6kY4IgRv/jlWxIc2xrBraCsFiWmcqyZVxkAp7cDjq6g4zU3jOKAI2F+oym4qm8C7YLzPPN8aRo4Iob7fQsILp5tmvpYvuk6JwEXnuNK5H6sGEyuWvEC8EhT6YOrtwanY1zN8M824jgnBJwOgslm4Cx1lYQBE0aZeiR5GE8YJPwWflTznNUILtyC4GZIHFtr/rXD4OiVpV4lAOe7bZHgGhjFcNqCc5wenuMQj2PMFf4bSVCPJ0zv5vJd1gI9S+PPoIkBjoQFUWmdIUFuKrhMq1oPzVXOSzInHrhlHDHH6TKvUgR3hmhCuT1wxLpWgeWveOaaBQbON2OP1xpTRlkMAZZxzNB+gBIWtKhllrhQN8PI7qZS+y9PnL/d/flO8GsWx4FwgIOzC4XCfFxwuAPg3uJJm1Tm78/l4oDL+R+X4QVWg1iNEf4bvSQzdfxLPPjzNc5S8BqNOGfaAZcq/c0WqDnE7qHygx987Wtf+8E9rvwnBbhpdLE0zlziq/WvrOJVo12Ny6FocBM8zpaDo9ruWeHCKo4VgJMpmV2ryGc2CzzGE9DkUek6NJU0JDGI4lptgUtZGYEbpUaAfVWQ28mRe+7ZPLpYGpeaZM8OcLKW8lxlGBxPLeYVP3KeELxKxBL+BeKXsgBcAGfhflak8H3Q5uA0n9HkGMdRxSyLXOC5SoNc/DX/nb5JJjNeLi8umG6zoDb0+bsdbl8NiQOutpXg/CaDCrtHzfyY7PHSMufEr2vRPWwGgMb5UbSOvRA3o4yNMfRi5oS+J+/lPqL7mAwEQzPiibqfQRP906AyVXI/i6ftLL7LJolYUFUwPKq4P23bz0gllpKqHDWSghBj2Qlb+WgsjTNp3bpkmjUdSZ9SLDOVdLdmNJnRMs8hMgZcTYtIxfXlouH9ZUnJz8wbEwjsGxsARyt1ozXTfg0rTetxAJxBPjlvmEMVuhrd5A7m2JhSNIyioizxN+vKilK0zHl3LzzQIZYXH4e8AXB8lqNyhzO73cFdlM17JxTcW4E57krYcadbISJVxUjxi6uBJPO8JCpfokHzarUCtk90n/ex+pb3aQSqkxqpqHz5vh54ZnyO1qiXaE5KteOBc3x/+nX7MagzVFZp7Z1IUUesAk5DbaSS8KBKfwIoPtDdw8Q5YUO9B593QoC7fXH+3onVHY8qkbnKCRhBZU45SWSsSnteMtKmvml3o4WqRoZniQ9Cke4HwAzYiOoMpWrQhRHz3NCJ1njda7XVowtfNPcPe06W+91z8vBbTbvccmS6W53hjoxz6bqWeg4hsN8UnTTFb9HpppHNiqZpZuDv3g1h8+d8UymP5AqFXEmenS9rmqxNylomp2TcR2GBe8XIZPy9y0q5wgS5KriCpQVX61uViUKhaLT4GcJ9bJcmCmeKgeDTmibfx3A+gb/ZrpwpuO8zSjP+j6CVgdItDS4R+Y1ANNFKwHWfLIcybQm4bpBgmTIB1w1SmqlUQ5YyAXfLi+nUbENVxwTcLQ/un2jcPp1KwHWb1K7KVpgk4LpUEnAJuEQScIkk4BJwiSTgEtm8/D/rL9T2S2/DRQAAAABJRU5ErkJggg==';
 
 var activeTab='home';
 function showTab(id){
@@ -275,8 +287,9 @@ function copyText(id,btn){var el=document.getElementById(id);navigator.clipboard
     {i:'🏥',t:'GTS Program',d:'In-office specialist model',tab:'gts_account',c:T},
     {i:'🤖',t:'GeneID Insights',d:'AI-powered EMR scanning',tab:'insights_account',c:P},
     {i:'📦',t:'Self-Referral',d:'Referral/kit model',tab:'sr_account',c:G},
+    {i:'🚀',t:'SAM New Hire Onboarding',d:'Week-one training schedule + 6-week ramp',tab:'sam_onboarding',c:HS},
     {i:'📊',t:'Pipeline & HubSpot',d:'Stages, automations, playbooks',tab:'playbooks',c:O},
-    {i:'🛡️',t:'Objection Handler',d:'10 provider objections with ready responses',tab:'objections',c:R},
+    {i:'🔗',t:'Resources & Links',d:'Paperwork, sales folder, SharePoint home',tab:'links',c:GN},
     {i:'📖',t:'Rep Handbook',d:'Comp, commission, benefits',tab:'handbook',c:N},
     {i:'📧',t:'Email Templates',d:'HubSpot email templates',tab:'messaging',c:PK}
   ];
@@ -467,103 +480,115 @@ document.getElementById('activeAccountsContent').innerHTML='<h2 class="ph">📈 
   document.getElementById('kpisContent').innerHTML=html;
 })();
 
-// ══════════════════════════════════════════════════════════════════
-// SALES TRAINING
-// ══════════════════════════════════════════════════════════════════
-
-// SALES TOOLS
+// SAM NEW HIRE ONBOARDING
 (function(){
-  var tools=[
-    {title:'PrevenTest – Hereditary Cancer Screening',color:P,points:['Screens 36+ cancer genes — breast, ovarian, colorectal, pancreatic, prostate, uterine, gastric, melanoma','ACA mandates BRCA1/2 testing as a preventive benefit → $0 cost for qualifying patients','~10% of patients test positive with an actionable result','Self-pay: $999 with interest-free payment plans']},
-    {title:'NewbornGeneID – Carrier Screening',color:PK,points:['Screens 68+ recessive diseases — cystic fibrosis, SMA, sickle cell, Tay-Sachs','Recommended for ALL reproductive-age adults (18–50) by ACOG and ACMG','1 in 4 patients are carriers; 80% have no family history','Self-pay: $249']},
-    {title:'Pharmacogenomics – PGx',color:GN,points:['Tests how patient metabolizes medications: Poor / Intermediate / Normal / Ultra-Rapid','4 panels: Cardiovascular, Psych, Pain/Neuro, Other','ADRs = 4th leading cause of death in the US; 100,000 deaths and 1.3M injuries annually','All Medicare patients receive automatic pharmacist referral through GeneID','Self-pay: $300']},
-    {title:'Envisage GeneID – NIPT',color:G,points:['Reliable prenatal screening with results in 3–7 days','Standard panel: T21, T18, T13, Turner, Klinefelter; includes gender determination','Can be performed as early as 10 weeks gestation','Self-pay: $300']},
-    {title:'Xenome™ – Whole Exome Sequencing',color:O,points:['Analyzes ~20,000 protein-coding genes in a single test','Primary focus: pediatric autism spectrum disorder and epilepsy','Available as solo, duo, or trio (trio increases yield by 15–20%)','Average time to rare disease diagnosis without WES: 4–5 years','ABA therapy practices (BCBAs) are a natural Xenome referral partner channel','All results reviewed by Dr. Garcia; genetic counseling coordinated for every positive']},
-    {title:'GeneID Insights – AI-Powered EMR Platform',color:T,points:['Algorithm scans EMR using ICD-10 codes, medications, and risk factors to identify eligible patients','Same-day setup via secure login — no IT involvement, works with most EMRs','12-month contract with 90-day trial; $199/month after — 30-day cancellation policy','Includes branded co-marketing campaign — patient outreach uses the practice\'s name and branding','Patient lists reviewed and approved by provider before any outreach begins']},
-    {title:'The Process & Billing',color:N,points:['GTS handles: eligibility screening via GetGeneID, collection, insurance verification, PA','ACA mandates BRCA1/2 as a preventive benefit: $0 deductible, $0 copay, $0 coinsurance for qualifying patients','98% of patients pay $0; 90% of tests approved','GeneID does NOT balance bill. EOB is not a bill.','Self-pay: Cancer Risk $999 | Carrier $249 | PGx $300 | NIPT $300','GINA Act: genetic results CANNOT affect health insurance','All states except TX: PPO patients only']}
+  var SAM_HUB='https://geneidlab.github.io/SAM-Training/';
+  var QUIZ1='https://forms.office.com/Pages/ResponsePage.aspx?id=OOZpfoquNkOtGQUerRrk-ov2feeL4ulMhiEb5eG96SFUQTQ4TEVMN01LV0lZUzlZNFA2WFVCMTRXUCQlQCN0PWcu&embed=true';
+  var QUIZ2='https://forms.office.com/Pages/ResponsePage.aspx?id=OOZpfoquNkOtGQUerRrk-ov2feeL4ulMhiEb5eG96SFUN1lNOU1YNVlWRVQySjNIVFpCNjlUVERBNSQlQCN0PWcu&embed=true';
+
+  var days=[
+    {d:'Monday',t:'System Setup & Compliance',color:N,items:[
+      'Account & access setup with IT: @geneidlab.com email, HubSpot, the Sales & Marketing Hub, and calendar',
+      'New-hire resource hub walkthrough',
+      'Compliance block (non-negotiable for genetic testing): HIPAA + 3 assigned Canvas modules',
+      'What CLIA-certified & CAP-accredited mean — and why providers care']},
+    {d:'Tuesday',t:'Core Product Training + Quizzes',color:T,items:[
+      'Module 1 video — GeneID Foundation → complete the Module 1 quiz below',
+      'Module 2 video → complete the Module 2 quiz below',
+      '<strong>1:00 PM CST</strong> — Role-play & admin session with Monique Rivera (Account Support / Insights Call Center Manager)'],
+      quizzes:[{label:'Module 1 Quiz',url:QUIZ1},{label:'Module 2 Quiz',url:QUIZ2}]},
+    {d:'Wednesday',t:'Product & Portfolio Mastery',color:P,items:[
+      'Full five-test portfolio: PrevenTest, NewbornGeneID, PGx, Envisage/NIPT, Xenome/WES',
+      'Xenome Academy — WES deep dive',
+      'PrevenTest eligibility criteria + how to read a PrevenTest report',
+      'How to read a PGx report',
+      'Objection handling drill',
+      '“How to Sell” video — <em>Discover Three Tailored Ways to Partner with GeneID</em> (GTS In-Office, GeneID Insights, Self-Referral)']},
+    {d:'Thursday',t:'HubSpot Workflow & Pipeline Build',color:O,items:[
+      'HubSpot workflow training video — pipeline stages, logging activity, playbooks',
+      '<strong>12:00 PM CT</strong> — Live HubSpot session with Jessica Subirats (Regional VP of Sales)',
+      'Build your 30-target first-week pipeline, with demographic verification on each target']},
+    {d:'Friday',t:'Weak-Spot ID, Role-Play & Field Prep',color:GN,items:[
+      'Identify and close any remaining weak spots from the week',
+      'Role-Play Pitch with Your Manager — join whichever session is yours: Jessica’s session <em>or</em> Deedee’s session',
+      'Friday afternoon: prep for next week — gather every sales resource you need to support your meetings, and plan a route with your top targets prioritized',
+      'You start in the field the <strong>following Monday</strong>. Good luck!']}
   ];
-  var html='<h2 class="ph">💬 Sales Tools & Training Summaries</h2><p class="sub-head">Key facts for every product and process — use these in the field.</p>';
-  tools.forEach(function(s,si){
-    var bid='st_body_'+si;
-    html+='<div class="card">';
-    html+='<div class="card-hd" style="border-left:6px solid '+s.color+'" onclick="var b=document.getElementById(\''+bid+'\');b.style.display=b.style.display===\'none\'||b.style.display===\'\'?\'block\':\'none\'">';
-    html+='<div style="font-weight:700;font-size:14px;color:'+s.color+'">'+s.title+'</div>';
-    html+='<span style="color:'+s.color+'">▼</span>';
-    html+='</div>';
-    html+='<div id="'+bid+'" style="display:none;padding:4px 20px 16px">';
-    s.points.forEach(function(p){
-      html+='<div class="pt"><span style="color:'+s.color+';font-weight:700;flex-shrink:0">✓</span><span>'+p+'</span></div>';
-    });
+
+  var ramp=[
+    {w:'Weeks 1–2',split:'Build pipeline',target:'40 prospects · 10 fast starts',c:T},
+    {w:'Week 3',split:'70% field / 30% support',target:'Mock discovery + shadow live calls',c:P},
+    {w:'Week 4',split:'80% field / 20% support',target:'First supervised solo meetings',c:O},
+    {w:'Week 5',split:'90% field / 10% support',target:'Running discovery solo',c:GN},
+    {w:'Week 6',split:'80% field / 20% support',target:'Begin building Month 2 pipeline',c:N}
+  ];
+
+  var html='<div style="background:linear-gradient(135deg,'+N+','+T+'cc);border-radius:14px;padding:24px 30px;margin-bottom:22px"><div style="font-size:30px">🚀</div><h1 style="color:#fff;font-weight:900;font-size:26px;margin:8px 0 4px">SAM New Hire Onboarding</h1><div style="color:rgba(255,255,255,.85);font-size:14px">One-week self-starter onboarding, then straight into the field — with a 45-day first-account target.</div></div>';
+
+  // Model callout
+  html+='<div class="warn" style="background:#fff8e0;border:1px solid '+G+'55;margin-top:0;margin-bottom:20px"><div class="wt">🎯 The Model</div><div style="font-size:13px;color:#333;line-height:1.7">A structured <strong>Monday–Friday</strong> training week gets you certified on product, compliance, HubSpot, and pitch. You start selling in your own territory the <strong>following Monday</strong>. Your <strong>45-day clock to open your first account starts that Monday</strong> — not day one of training.</div></div>';
+
+  // Full hub link
+  html+='<div class="card" style="padding:16px 20px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><div style="font-weight:700;color:'+N+';font-size:14px">📺 Full Interactive Training Hub</div><div style="font-size:12px;color:#5a7a7a">Video players, embedded quizzes, and checkbox progress tracking — the complete week, day by day.</div></div><a href="'+SAM_HUB+'" target="_blank" style="background:'+T+';color:#fff;padding:10px 20px;border-radius:9px;text-decoration:none;font-weight:700;font-size:13px;white-space:nowrap">Open SAM Training Hub →</a></div>';
+
+  // Week 1 day-by-day
+  html+='<h2 class="ph" style="font-size:20px">📅 Week 1 — Training Week</h2><p class="sub-head">Click any day to expand. This mirrors the standalone SAM Training Hub.</p>';
+  days.forEach(function(day,di){
+    var bid='samday'+di;
+    html+='<div class="card"><div class="card-hd" style="border-left:6px solid '+day.color+'" onclick="togSimple(\''+bid+'\')"><div style="font-weight:700;font-size:14px;color:'+day.color+'"><span style="background:'+day.color+';color:#fff;font-size:11px;font-weight:800;padding:2px 9px;border-radius:14px;margin-right:8px">'+day.d+'</span>'+day.t+'</div><span style="color:'+day.color+'">▼</span></div><div id="'+bid+'" style="display:none;padding:6px 20px 18px">';
+    day.items.forEach(function(it){html+='<div class="pt"><span style="color:'+day.color+';font-weight:700;flex-shrink:0">→</span><span>'+it+'</span></div>';});
+    if(day.quizzes){
+      day.quizzes.forEach(function(q){
+        html+='<div style="margin-top:14px;background:'+GR+';border:1px solid #d8eee9;border-radius:10px;padding:12px 14px"><div style="font-weight:700;color:'+day.color+';font-size:13px;margin-bottom:8px">📝 '+q.label+'</div><div style="position:relative;border-radius:8px;overflow:hidden;background:#fff"><iframe src="'+q.url+'" width="100%" height="480" frameborder="0" marginwidth="0" marginheight="0" style="border:none;max-width:100%" allowfullscreen></iframe></div><div style="font-size:11px;color:#7a9a9a;margin-top:6px">Quiz not loading? <a href="'+q.url.replace('&embed=true','')+'" target="_blank" style="color:'+T+';font-weight:600">Open it in a new tab →</a></div></div>';
+      });
+    }
     html+='</div></div>';
   });
-  html+='<div style="background:#fff;border-radius:12px;padding:18px;margin-top:8px;box-shadow:0 2px 8px rgba(0,0,0,.07)">';
-  html+='<div style="font-weight:700;color:'+N+';font-size:14px;margin-bottom:12px">🏆 Rep Mindset & Field Rules</div>';
-  ['You are NOT selling a test. You are helping providers identify patients at risk — before symptoms appear.',
-   'Majority of your sales interactions need to be in person. Showing up is what builds trust.',
-   'Always leave with a follow-up scheduled. Never leave without a next step.',
-   'The GTS goes in the room BETWEEN the MA and provider — that gap already exists.',
-   'Docs are receptive to reps who provide value. Lead with stats, not products.',
-   'The close: "To get started, all I need is the new account paperwork signed — BAA and enrollment form."',
-   'GINA Act: genetic results CANNOT affect their health insurance.',
-   'During onboarding, maintain existing accounts while actively prospecting new ones.'
-  ].forEach(function(r,i){
-    html+='<div class="rule-row" style="background:'+(i%2===0?'#f8f9fa':W)+'"><span style="color:'+T+';font-weight:700">→</span><span>'+r+'</span></div>';
+
+  // 6-week ramp framework
+  html+='<h2 class="ph" style="font-size:20px;margin-top:24px">📈 The 6-Week Ramp</h2><p class="sub-head">Field time increases each week as support steps back. Target: first account closed within 45 days.</p>';
+  html+='<div style="position:relative">';
+  ramp.forEach(function(r){
+    html+='<div style="display:flex;gap:14px;margin-bottom:10px;align-items:stretch"><div style="width:96px;flex-shrink:0;background:'+r.c+';border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;text-align:center;padding:8px">'+r.w+'</div><div style="flex:1;background:#fff;border:1px solid '+r.c+'30;border-left:4px solid '+r.c+';border-radius:0 10px 10px 0;padding:12px 16px"><div style="font-weight:800;color:'+N+';font-size:14px">'+r.split+'</div><div style="font-size:12px;color:#5a7a7a;margin-top:2px">'+r.target+'</div></div></div>';
   });
   html+='</div>';
-  document.getElementById('salesToolsContent').innerHTML=html;
+  html+='<div style="background:'+N+';border-radius:12px;padding:16px 22px;margin-top:14px;text-align:center"><div style="color:'+G+';font-weight:800;font-size:15px">🏁 First account closed within 45 days</div><div style="color:rgba(255,255,255,.8);font-size:13px;margin-top:4px">Pipeline goal for weeks 1–2: 40 prospects with 10 fast starts.</div></div>';
+
+  document.getElementById('samOnboardingContent').innerHTML=html;
 })();
 
-// OBJECTION HANDLER
+// ══════════════════════════════════════════════════════════════════
+// RESOURCES & LINKS — paperwork, sales folder, SharePoint home
+// ══════════════════════════════════════════════════════════════════
 (function(){
-  var objections=[{q:'"We already work with Myriad / Natera / Ambry."',a:'Great — those are solid labs for specific tests. What GeneID brings is something different: a fully supported, turnkey in-office program. We put a certified GTS in your office, handle all prior authorizations, insurance verification, and patient outreach — at no cost to your practice.',tag:'Competitor'},{q:'"My patients can\'t afford genetic testing."',a:'Under the ACA, BRCA1/2 testing is a mandated preventive benefit — qualifying patients pay $0, no deductible, no copay. We never run any test without insurance approval first. Zero surprise bills — ever.',tag:'Cost'},{q:'"I don\'t have time or staff bandwidth for this."',a:'Our GTS comes into your office between the MA and provider visit — a gap that already exists in the workflow.',tag:'Workflow'},{q:'"I\'m not sure which patients qualify."',a:'Our GTS uses GetGeneID, our proprietary screening software with NCCN, ACOG, and insurance criteria built in.',tag:'Criteria'},{q:'"I don\'t know how to handle positive results."',a:'Every positive result is reviewed by Dr. Garcia, our Medical Director. He coordinates genetic counseling for every positive finding.',tag:'Results'},{q:'"The turnaround time seems long."',a:'Results typically take 4–6 weeks because we complete full insurance verification before delivering results.',tag:'Turnaround'},{q:'"How accurate are your tests?"',a:'We use advanced NGS technology. Dr. Garcia personally reviews all findings before release.',tag:'Accuracy'},{q:'"What\'s the legal commitment?"',a:'Minimal. Just a BAA and a New Client Form — standard HIPAA documents. No exclusivity contract.',tag:'Legal'},{q:'"We tried genetic testing before and it was a headache."',a:'That\'s usually because the lab handed you the complexity without the support. Tell me what broke down.',tag:'Past Exp.'},{q:'"What does this actually do for my practice?"',a:'Positive results drive meaningful follow-up. Medicare PGx patients automatically receive a pharmacist referral — billable.',tag:'Practice Value'}];
-  var tagColors={Competitor:R,Cost:O,Workflow:T,Criteria:N,Results:P,Turnaround:'#2980b9',Accuracy:TD,Legal:'#7f8c8d','Past Exp.':R,'Practice Value':G};
-  var html='<h2 class="ph">🛡️ Provider Objection Handler</h2><p class="sub-head">Ready responses to the 10 most common provider objections.</p><div style="background:'+T+';border-radius:10px;padding:14px 20px;margin-bottom:20px;display:flex;gap:14px;flex-wrap:wrap">'+['Never trash competitors','Always lead with empathy','Offer a follow-up demo'].map(function(r){return '<span style="color:#fff;font-size:13px;font-weight:600">✓ '+r+'</span>';}).join('')+'</div>';
-  objections.forEach(function(o,i){var tc=tagColors[o.tag]||T;html+='<div class="oh-row" id="ohr'+i+'" onclick="var r=document.getElementById(\'ohr'+i+'\'),b=document.getElementById(\'ohb'+i+'\'),open=r.classList.toggle(\'open\');b.style.display=open?\'block\':\'none\'"><div class="oh-hd"><span style="background:'+tc+';color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap">'+o.tag+'</span><span style="font-size:14px;font-weight:700;color:'+N+';flex:1;margin-left:10px">'+o.q+'</span><span style="color:'+T+';font-size:18px">▾</span></div><div id="ohb'+i+'" style="display:none;padding:0 18px 14px"><div style="font-size:13px;line-height:1.7;color:#2c4a4a"><span style="display:block;margin-bottom:6px;font-weight:700;color:'+T+';font-size:11px;text-transform:uppercase;letter-spacing:1px">✦ Response</span>'+o.a+'</div></div></div>';});
-  html+='<div style="margin-top:24px;background:'+N+';border-radius:10px;padding:18px 22px;text-align:center"><div style="color:#fff;font-size:13px;font-weight:600">Always close with: <span style="color:'+G+'">"When would be a good time to schedule a demo so you can see the GetGeneID screening platform in action?"</span></div></div>';
-  document.getElementById('objectionsContent').innerHTML=html;
-})();
+  var DS='https://na4.docusign.net/Member/PowerFormSigning.aspx?env=na4&acct=8f6b44c4-c577-4f8a-8d67-e8ea5ea2f5ab&v=2&PowerFormId=';
+  var SP_HOME='https://geneidlabs.sharepoint.com/:u:/r/sites/GeneIDSalesTeam/SitePages/Home.aspx?csf=1&web=1&share=IQAnuL9jYo2vTaxB1_5XcAFXAY34UK_Rn2hWbA823ZPRJDE&e=eZvPBw';
+  var SP_BROCHURES='https://geneidlabs.sharepoint.com/:f:/s/GeneIDSalesTeam/IgAtb2qcM-G1TI85EUZyqZDyAdwkDjyURgpgGrQ4wuouQik?e=Cnryq3';
 
-// COMPETITOR ANALYSIS
-(function(){
-  var criteria=[{l:'In-Office GTS Specialist',g:true,n:false,m:false,a:false},{l:'Verification-First (No Test Without Approval)',g:true,n:false,m:'Partial',a:'Partial'},{l:'Full Insurance PA & Verification',g:true,n:'Partial',m:'Partial',a:'Partial'},{l:'Zero Patient Surprise Bills (Policy)',g:true,n:false,m:'Partial',a:'Partial'},{l:'ACA BRCA1/2 $0 Cost-Sharing',g:true,n:true,m:true,a:true},{l:'AI-Powered EMR Patient ID',g:true,n:false,m:false,a:'CARE Program'},{l:'Branded Co-Marketing Campaign',g:true,n:false,m:false,a:false},{l:'Hereditary Cancer Testing',g:true,n:true,m:true,a:true},{l:'Carrier Screening',g:true,n:true,m:true,a:true},{l:'Pharmacogenomics',g:true,n:false,m:true,a:true},{l:'NIPT / Prenatal Testing',g:true,n:true,m:true,a:true},{l:'Whole Exome Sequencing',g:true,n:'Limited',m:true,a:true},{l:'No Exclusivity Contract',g:true,n:false,m:false,a:false},{l:'Medicare Pharmacist Referral (Auto)',g:true,n:false,m:false,a:false}];
-  function cell(v){if(v===true)return'<span style="color:'+T+';font-weight:800;font-size:15px">✓</span>';if(v===false)return'<span style="color:#ccc;font-size:15px">—</span>';return'<span style="color:'+G+';font-size:11px;font-weight:700">'+v+'</span>';}
-  var rows='';criteria.forEach(function(c,i){rows+='<tr style="background:'+(i%2===0?'#fff':GR)+';border-bottom:1px solid #e8f0ee"><td style="padding:10px 14px;color:'+N+';font-weight:600;font-size:12px">'+c.l+'</td><td style="padding:10px 14px;text-align:center;background:'+TL+';border-left:3px solid '+T+'">'+cell(c.g)+'</td><td style="padding:10px 14px;text-align:center">'+cell(c.n)+'</td><td style="padding:10px 14px;text-align:center">'+cell(c.m)+'</td><td style="padding:10px 14px;text-align:center">'+cell(c.a)+'</td></tr>';});
-  document.getElementById('competitiveContent').innerHTML='<h2 class="ph">⚡ Competitor Analysis</h2><p class="sub-head">GeneID vs. Natera vs. Myriad vs. Ambry</p><div style="overflow-x:auto;margin-bottom:20px"><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr style="background:'+N+'"><th style="padding:12px 14px;color:#fff;font-weight:700;text-align:left;width:36%">Feature</th><th style="padding:12px 14px;color:#fff;font-weight:800;text-align:center;border-left:3px solid '+G+'">★ GeneID</th><th style="padding:12px 14px;color:#fff;font-weight:800;text-align:center">Natera</th><th style="padding:12px 14px;color:#fff;font-weight:800;text-align:center">Myriad</th><th style="padding:12px 14px;color:#fff;font-weight:800;text-align:center">Ambry</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
-})();
-
-// MEETING DECK
-(function(){
-  var slides=[{type:'title',title:'Transforming Preventative Care\nThrough Genetic Medicine',subtitle:'A Practice Partnership Proposal',notes:'Open with: "In the last year, how many of your patients have you been able to proactively screen for hereditary cancer risk?" Let silence sit.'},  {type:'stat',title:'The Preventative Medicine Gap',stats:[{v:'5–10%',l:'of cancers are hereditary',c:R},{v:'25%',l:'of patients are carriers for a serious inherited condition',c:'#2980b9'},{v:'75%+',l:'of people metabolize medications outside of "normal"',c:GN},{v:'Stage 4',l:'when most hereditary cancers are finally discovered',c:TD}],notes:'Pause on the first stat — lead with the hereditary cancer prevalence, then connect it to your patients having no idea they carry a mutation.'},{type:'solution',title:'The GeneID Model: We Handle the Complexity',pillars:[{ic:'👩‍⚕️',t:'In-Office Specialist',d:'Our GTS works between the MA and provider.'},{ic:'✅',t:'Verification-First Billing',d:'No test runs without insurance approval.'},{ic:'💳',t:'ACA BRCA1/2 Mandate',d:'Qualifying patients pay $0 — no deductible, no copay.'},{ic:'🤖',t:'AI Patient ID',d:'Insights generates a report of eligible patients from your EMR.'},{ic:'👨‍⚕️',t:'Medical Director Oversight',d:'Dr. Garcia reviews all positives.'},{ic:'💻',t:'Proprietary Screening Software',d:'GetGeneID has NCCN, ACOG, and insurance criteria built in.'}],notes:'Walk each pillar and ask "which of these would make the biggest difference for your practice?"'},{type:'proof',title:'Real Results from a Real Practice',headline:'176 patients screened. 15 weeks.',metrics:[{v:'9',l:'Hereditary cancer risk patients identified',c:R},{v:'4',l:'Carrier status positives found',c:'#2980b9'},{v:'7',l:'Medicare PGx patients enrolled',c:G},{v:'176',l:'Total patients screened',c:T}],insight:'A zero-cost, zero-burden program that identified patients who might otherwise have gone undetected.',notes:'Let the numbers land. Then: "Based on your panel size, how many patients do you think might benefit?"'},{type:'close',title:'The Question Worth Asking',question:'If patients in your panel had a hereditary cancer mutation right now — would you want to know?',subtext:'GeneID exists to make sure you can answer yes.',notes:'Read the question out loud. Let it sit. Then: "To get started, all I need is the new account paperwork signed."'}];
-  var cur=0;
-  function renderSlide(i){
-    var s=slides[i];var inner='';
-    if(s.type==='title'){inner='<div style="background:linear-gradient(135deg,'+N+','+TD+');border-radius:12px;padding:40px 48px;min-height:280px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:36px;font-weight:900;color:#fff;margin:0 0 12px;line-height:1.15;white-space:pre-line">'+s.title+'</div><div style="font-size:16px;color:rgba(255,255,255,.7);margin-bottom:24px">'+s.subtitle+'</div><div style="display:flex;gap:8px;flex-wrap:wrap">'+['CLIA Certified','CAP Accredited','CMS Laboratory','Founded 2012'].map(function(b){return'<span style="background:rgba(255,255,255,.12);color:#fff;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px">'+b+'</span>';}).join('')+'</div></div>';}
-    else if(s.type==='stat'){inner='<h2 style="font-size:22px;font-weight:900;color:'+N+';margin-bottom:16px;text-align:center">'+s.title+'</h2><div class="g2">'+s.stats.map(function(st){return'<div style="background:#fff;border-top:4px solid '+st.c+';border-radius:10px;padding:20px;text-align:center"><div style="font-size:38px;font-weight:900;color:'+st.c+';line-height:1">'+st.v+'</div><div style="font-size:13px;color:'+N+';font-weight:600;margin-top:8px;line-height:1.4">'+st.l+'</div></div>';}).join('')+'</div>';}
-    else if(s.type==='solution'){inner='<h2 style="font-size:20px;font-weight:900;color:'+N+';margin-bottom:14px;text-align:center">'+s.title+'</h2><div class="g3">'+s.pillars.map(function(p){return'<div style="background:#fff;border:1px solid #d0e8e3;border-radius:9px;padding:14px;text-align:center"><div style="font-size:24px;margin-bottom:6px">'+p.ic+'</div><div style="font-weight:800;color:'+N+';font-size:12px;margin-bottom:4px">'+p.t+'</div><div style="color:#4a6a6a;font-size:11px;line-height:1.5">'+p.d+'</div></div>';}).join('')+'</div>';}
-    else if(s.type==='proof'){inner='<h2 style="font-size:20px;font-weight:900;color:'+N+';margin-bottom:4px;text-align:center">'+s.title+'</h2><div style="text-align:center;font-size:14px;color:'+TD+';font-weight:700;margin-bottom:14px">'+s.headline+'</div><div class="g4" style="margin-bottom:14px">'+s.metrics.map(function(m){return'<div style="background:#fff;border-top:4px solid '+m.c+';border-radius:9px;padding:14px;text-align:center"><div style="font-size:34px;font-weight:900;color:'+m.c+';line-height:1">'+m.v+'</div><div style="color:'+N+';font-weight:600;font-size:11px;margin-top:5px;line-height:1.4">'+m.l+'</div></div>';}).join('')+'</div><div style="background:'+N+';border-radius:9px;padding:12px 18px;text-align:center"><div style="color:'+G+';font-size:13px;font-weight:700">'+s.insight+'</div></div>';}
-    else if(s.type==='close'){inner='<div style="background:linear-gradient(135deg,'+N+','+TD+');border-radius:12px;padding:36px;text-align:center;margin-bottom:14px"><div style="font-size:22px;font-weight:900;color:#fff;line-height:1.35;margin-bottom:10px">'+s.question+'</div><div style="font-size:14px;color:rgba(255,255,255,.7)">'+s.subtext+'</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">'+['GeneIDLab.com','(201) 825-0186','CLIA Certified','CAP Accredited'].map(function(a){return'<span style="background:'+TL+';color:'+TD+';font-size:12px;font-weight:700;padding:7px 16px;border-radius:20px">'+a+'</span>';}).join('')+'</div>';}
-    document.getElementById('deckSlide').innerHTML=inner;
-    document.getElementById('deckNotes').textContent=s.notes;
-    document.getElementById('deckCounter').textContent='Slide '+(i+1)+' of '+slides.length;
-    document.getElementById('deckPrev').disabled=i===0;
-    document.getElementById('deckNext').disabled=i===slides.length-1;
+  function link(color,icon,title,sub,url){
+    return '<a class="res-link" href="'+url+'" target="_blank" rel="noopener" style="border-left-color:'+color+'"><span style="font-size:22px;flex-shrink:0">'+icon+'</span><span style="flex:1"><span style="display:block;font-weight:800;color:'+N+';font-size:13.5px">'+title+'</span><span style="display:block;font-size:11.5px;color:#5a7a7a;margin-top:2px">'+sub+'</span></span><span style="color:'+color+';font-weight:700;flex-shrink:0">↗</span></a>';
   }
-  window.deckPrev=function(){if(cur>0){cur--;renderSlide(cur);}};
-  window.deckNext=function(){if(cur<slides.length-1){cur++;renderSlide(cur);}};
-  document.getElementById('meetingDeckContent').innerHTML='<h2 class="ph">📊 Physician Meeting Deck</h2><p class="sub-head">5 slides with speaker notes — use for in-office presentations.</p><div class="slide-nav"><button class="slide-btn" id="deckPrev" onclick="deckPrev()" style="border-color:'+T+';background:#fff;color:'+N+'">← Prev</button><div id="deckCounter" style="font-weight:700;color:'+N+'"></div><button class="slide-btn" id="deckNext" onclick="deckNext()" style="border-color:'+T+';background:'+T+';color:#fff">Next →</button></div><div class="deck-slide" id="deckSlide"></div><div style="background:'+N+';border-radius:10px;padding:16px 20px"><div style="color:'+G+';font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px">🎤 Speaker Notes</div><div id="deckNotes" style="color:rgba(255,255,255,.8);font-size:13px;line-height:1.75;font-style:italic"></div></div>';
-  renderSlide(0);
-})();
 
-// TRAINING MODULES
-(function(){
-  var modules=[{title:'Module 1: GeneID Foundation',icon:'🧬',color:P,sections:[{h:'Company Overview',c:'GeneID was founded in 2012. CLIA-certified, CAP-accredited, CMS-recognized. Dr. Garcia is Medical Director — board-certified geneticist and primary clinical contact for all results and provider questions.'},{h:'The 5 Test Lines',c:'PrevenTest™ — Hereditary Cancer: 8 cancer types. ACA mandates BRCA1/2 at $0 cost-sharing for qualifying patients.\n\nNewbornGeneID™ — Carrier Screening: 68+ conditions. ACOG recommends for all reproductive-age patients.\n\nPharmacogenomics — PGx: 4 panels. FDA-approved CPIC guidelines.\n\nEnvisage GeneID™ — NIPT: From 10 weeks. Down syndrome + chromosomes + gender.\n\nXenome™ — WES: ~20,000 genes. Primary focus: pediatric autism spectrum disorder and epilepsy. A genetic diagnosis after years of searching for answers.'},{h:'ACA / BRCA1/2 Coverage',c:'Under the Affordable Care Act, BRCA1/2 genetic counseling and testing is a mandated preventive service for patients who meet USPSTF criteria.\n\nThis means $0 cost-sharing — no deductible, no copay, no coinsurance — for eligible patients on ACA-compliant plans.\n\nAlways lead with this when discussing PrevenTest in OB/GYN and primary care. It removes the cost barrier entirely.'}]},{title:'Module 2: Xenome — WES Deep Dive',icon:'🔬',color:O,sections:[{h:'What is Whole Exome Sequencing?',c:'The exome is the protein-coding region of the genome — approximately 1–2% of total DNA, but where approximately 85% of known disease-causing mutations occur.\n\nWES sequences all ~20,000 genes in this region simultaneously. Unlike targeted gene panels, WES doesn\'t require knowing which gene to look for in advance — it analyzes everything and reports on what\'s clinically significant.'},{h:'Who Benefits Most',c:'Pediatric patients with:\n• Autism spectrum disorder (ASD) — to identify the genetic etiology guiding treatment and family planning\n• Epilepsy — gene-specific diagnoses can lead to precision medication choices\n• Developmental delays or intellectual disability without a clear cause\n• Multiple congenital anomalies\n• Adults with rare or undiagnosed conditions after negative standard panel results'},{h:'Solo, Duo, and Trio Testing',c:'Solo: The proband (patient) only. Fastest and least expensive.\n\nDuo: Proband + one parent. Helps distinguish inherited from de novo (new) variants.\n\nTrio: Proband + both parents. The gold standard. Increases diagnostic yield by 15–20% because comparing the child\'s genome to both parents dramatically narrows which variants are truly causative.\n\nRecommendation: Always recommend trio when both parents are available.'}]},{title:'Module 3: GeneID Insights — Deep Dive',icon:'🤖',color:P,sections:[{h:'What GeneID Insights Does',c:'GeneID Insights is an AI-powered platform that scans a practice\'s existing EMR using ICD-10 codes, medication lists, and clinical flags to generate a customized report of patients who already meet medical necessity criteria for genetic testing.\n\nNo new workflow is added. No IT integration required. The platform reads what\'s already there and surfaces patients who qualify — before the provider even walks into the exam room.'},{h:'How the Algorithm Works',c:'The algorithm cross-references each patient record against NCCN, ACOG, FDA, and CPIC criteria. For each test type:\n\n• PrevenTest: Flags ICD-10 codes for personal/family cancer history, BRCA referral indicators, Lynch-syndrome-associated diagnoses\n• NewbornGeneID: Flags reproductive-age patients (18–50), OB visit history, pregnancy-related codes\n• PGx: Flags patients on cardiovascular, psychiatric, or pain medications; polypharmacy; side effect complaints\n• Xenome: Flags pediatric patients with autism, epilepsy, or developmental delay diagnoses\n\nThe result: a practice-specific list, sorted by test type and insurance eligibility.'},{h:'The Provider Approval Step',c:'Nothing moves without the provider.\n\nBefore any patient is contacted, the Insights team presents the full list to the practice for review. The provider approves the list — or removes individual patients — before outreach begins.\n\nThis is a non-negotiable part of the program. It protects the provider relationship and ensures the practice feels in control.'},{h:'The 90-Day Trial',c:'The program begins with a 90-day trial period:\n\n• Software cost during trial: $0\n• GeneID checks in every 30 days with a full performance report\n• Practices can complete a cancellation form when 30 days remain in the trial if they choose not to continue\n• After the trial: $199/month (~$6/day) if the practice continues\n\nThe trial is designed to let results speak for themselves.'}]},{title:'Module 4: The Sales Process',icon:'🎯',color:G,sections:[{h:'Ideal Customer Profile (ICP)',c:'Primary targets: Family Practice / Internal Medicine, OB/GYN, Oncology / Hematology, Cardiology.\n\nPractice size: Minimum 20 patients per day; 30+ preferred.\n\nState note: All states except Texas can only test PPO patients. Always confirm insurance type before committing to an account.'},{h:'The GENE Discovery Framework',c:'G — Gaps: "What does your current genetic testing workflow look like?"\n\nE — Education: "When did you last discuss NCCN/ACOG changes with your team?"\n\nN — Numbers: "How many patients do you see per week?"\n\nE — Existing relationships: "Are you currently working with any genetic testing lab?"'},{h:'The Close',c:'Assumptive: "There are just two documents: a BAA and a New Client Form. What\'s the best email for DocuSign?"\n\nTimeline: "If we start paperwork this week, our team can be in your office within 5–7 business days."\n\nRisk-Reversal: "There\'s no contract, no exclusivity, and no cost to get started."'}]},{title:'Module 5: Insurance, Billing & Compliance',icon:'⚖️',color:T,sections:[{h:'How Insurance Works at GeneID',c:'GeneID never runs a test without insurance approval:\n1. Patient referral received\n2. Insurance benefits verified via Careviso\n3. Prior Authorization submitted\n4. If approved: test proceeds\n5. If any cost: patient contacted before test runs\n6. Patient consents to self-pay or test is cancelled\n\nACA / BRCA1/2: Mandated preventive service — $0 cost-sharing.\n\nGINA Act: Genetic results cannot be used to affect health insurance.'},{h:'Compliance — Stark Law & Anti-Kickback',c:'GeneID does not offer referral fees, rebates, or compensation to providers.\n\nNever offer cash, gift cards, meals over $75, or any form of compensation tied to referrals.\n\nIf a provider asks "What do I get paid?" — the answer is: "GeneID doesn\'t pay referral fees — that would violate federal law."'},{h:'Scope of Practice',c:'Reps are NOT clinicians. Do NOT:\n• Interpret specific genetic results to providers or patients\n• Recommend specific tests for specific patients by name\n\nDO:\n• Explain which patient populations are eligible based on published guidelines\n• Connect providers directly to Dr. Garcia for clinical questions'}]}];
-  var html='<h2 class="ph">🎓 Training Modules</h2><p class="sub-head">5 modules — foundation, Xenome WES deep dive, Insights deep dive, sales process, and compliance.</p>';
-  modules.forEach(function(mod,mi){
-    html+='<div class="card" style="margin-bottom:12px"><div class="card-hd" style="border-left:6px solid '+mod.color+'" onclick="togSimple(\'trmod'+mi+'\')"><div style="font-weight:700;font-size:14px;color:'+mod.color+'">'+mod.icon+' '+mod.title+'</div><span style="color:'+mod.color+'">▼</span></div><div id="trmod'+mi+'" style="display:none;padding:14px 20px">';
-    mod.sections.forEach(function(sec,si){html+='<div style="background:#fff;border:1px solid #d0e8e3;border-radius:10px;padding:18px 22px;margin-bottom:12px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><div style="background:'+N+';color:#fff;font-weight:800;font-size:11px;padding:3px 9px;border-radius:18px">'+(si+1)+'</div><div style="font-weight:800;color:'+N+';font-size:15px">'+sec.h+'</div></div><div style="font-size:13px;color:#2c4040;line-height:1.85;white-space:pre-wrap">'+sec.c+'</div></div>';});
-    html+='</div></div>';
-  });
-  document.getElementById('trainingContent').innerHTML=html;
+  var html='<h2 class="ph">🔗 Resources & Links</h2><p class="sub-head">Everything a rep needs in one place — team site, sales folder, and new-account paperwork.</p>';
+
+  // Team site + sales folder
+  html+='<div style="font-weight:800;color:'+N+';font-size:14px;margin:6px 0 10px">📂 Team Site & Sales Folder</div>';
+  html+=link(T,'🏠','GeneID Sales Team — SharePoint Home','Team hub: announcements, resources, and all sales content',SP_HOME);
+  html+=link(T,'📁','All Sales Brochures & Folder Content','Print-ready brochures, one-pagers, and sales folder materials',SP_BROCHURES);
+
+  // New account paperwork
+  html+='<div style="font-weight:800;color:'+N+';font-size:14px;margin:22px 0 10px">📝 New Account Paperwork (DocuSign)</div>';
+  html+='<div style="background:'+TL+';border-radius:9px;padding:10px 14px;margin-bottom:12px;font-size:12px;color:'+N+'">Send the matching PowerForm once a provider is ready to sign. Each includes the New Provider Enrollment Form, BAA, and Careviso BAA.</div>';
+  html+=link(T,'🏥','GTS In-Office Account — Onboarding','New Provider Enrollment + BAA + Careviso BAA · live in 5–7 business days',DS+'e8462e90-199b-4bb5-8654-af219c5075d2');
+  html+=link(P,'🤖','GeneID Insights Account — Onboarding','Adds Software Order Form, Software Agreement & EULA · live in 10–14 days',DS+'65561931-565f-436a-9f9e-2f0b1c505afb');
+  html+=link(P,'➕','Existing GTS Account → Add Insights','Conversion paperwork for an active GTS account adding Insights',DS+'d9e128b1-d83b-41b4-9200-6984a77951fd');
+  html+=link(G,'📦','Self-Referral Account — Onboarding','New Provider Enrollment + BAA + Careviso BAA · live in 3 business days',DS+'dc8e0d77-c199-401f-961d-9a4ea945e65e');
+
+  // Referral submission
+  html+='<div style="font-weight:800;color:'+N+';font-size:14px;margin:22px 0 10px">📨 Referral Submission (Self-Referral)</div>';
+  html+='<div class="card" style="padding:14px 18px"><div class="pt"><span style="color:'+G+'">→</span><span><strong>Fax:</strong> (908) 791-5402</span></div><div class="pt"><span style="color:'+G+'">→</span><span><strong>Phone:</strong> (973) 284-7560</span></div><div class="pt"><span style="color:'+G+'">→</span><span><strong>Email:</strong> patient.support@geneidlab.com</span></div><div class="pt"><span style="color:'+G+'">→</span><span>Include: face sheet/demographics, insurance card (front & back), encounter notes with required verbiage</span></div></div>';
+
+  document.getElementById('linksContent').innerHTML=html;
 })();
 
 // ══════════════════════════════════════════════════════════════════
@@ -585,7 +610,7 @@ document.getElementById('activeAccountsContent').innerHTML='<h2 class="ph">📈 
 // RESOURCES
 (function(){
   var contacts=[['Lab Phone','(201) 825-0186'],['Secure eFax (Referrals)','(908) 791-5402'],['Patient Support Phone','(973) 284-7560'],['Patient Support Email','patient.support@geneidlab.com'],['Sales Email','sales@geneidlab.com'],['Case Managers','Lina.Ruidaz@geneidlab.com | Nurit@geneidlab.com'],['Billing / HR / Test Corrections','cheryl@geneidlab.com'],['Account Support / Insights Call Center Manager','monique.rivera@geneidlab.com'],['Jessica Subirats (Regional VP of Sales)','jessica.subirats@geneidlab.com | (713) 208-1986'],['Jessica Gray (Regional Business Development Manager)','Via your manager or team directory'],['Dr. Garcia (Medical Director)','Available for clinical results consultation — coordinate via manager or portal'],['Website','GeneIDLab.com'],['Address','136 Summit Ave, Montvale, NJ 07645']];
-  var html='<h2 class="ph">📞 Contacts & Resources</h2><div class="card" style="padding:18px;margin-bottom:14px"><div style="font-weight:700;color:var(--n);font-size:14px;margin-bottom:12px">📂 Sales Brochures</div><a href="https://geneidlabs.sharepoint.com/:f:/s/GeneIDSalesTeam/IgAtb2qcM-G1TI85EUZyqZDyAdwkDjyURgpgGrQ4wuouQik?e=Cnryq3" target="_blank" style="color:var(--t);font-weight:600">🔗 All Sales Brochures – Teams Folder</a></div><div class="card" style="padding:18px;margin-bottom:14px"><div style="font-weight:700;color:var(--n);font-size:14px;margin-bottom:12px">📞 Key Contacts</div><table class="contacts-tbl">';
+  var html='<h2 class="ph">📞 Contacts & Resources</h2><div class="card" style="padding:18px;margin-bottom:14px"><div style="font-weight:700;color:var(--n);font-size:14px;margin-bottom:12px">📂 Team Site & Sales Folder</div><a href="https://geneidlabs.sharepoint.com/:u:/r/sites/GeneIDSalesTeam/SitePages/Home.aspx?csf=1&web=1&share=IQAnuL9jYo2vTaxB1_5XcAFXAY34UK_Rn2hWbA823ZPRJDE&e=eZvPBw" target="_blank" style="color:var(--t);font-weight:600;display:block;margin-bottom:7px">🏠 GeneID Sales Team — SharePoint Home</a><a href="https://geneidlabs.sharepoint.com/:f:/s/GeneIDSalesTeam/IgAtb2qcM-G1TI85EUZyqZDyAdwkDjyURgpgGrQ4wuouQik?e=Cnryq3" target="_blank" style="color:var(--t);font-weight:600;display:block">🔗 All Sales Brochures – Teams Folder</a><div style="font-size:11.5px;color:#7a9a9a;margin-top:8px">Full paperwork & links in the <strong onclick="showTab(\'links\')" style="color:var(--t);cursor:pointer">🔗 Resources & Links</strong> tab.</div></div><div class="card" style="padding:18px;margin-bottom:14px"><div style="font-weight:700;color:var(--n);font-size:14px;margin-bottom:12px">📞 Key Contacts</div><table class="contacts-tbl">';
   contacts.forEach(function(c){html+='<tr><td style="font-weight:700;color:'+N+';width:220px;padding:8px 0;border-bottom:1px solid #f0f0f0;vertical-align:top">'+c[0]+'</td><td style="padding:8px 0 8px 12px;border-bottom:1px solid #f0f0f0;font-size:13px;color:#444">'+c[1]+'</td></tr>';});
   html+='</table></div><div class="card" style="padding:18px"><div style="font-weight:700;color:var(--n);font-size:14px;margin-bottom:12px">🏛️ Regulatory & Guideline Authorities</div><div class="stat-grid">'+['ACOG – American College of OB/GYN','ACMG – American College of Medical Genetics','NCCN – National Comprehensive Cancer Network','USPSTF – US Preventive Services Task Force','CMS / Medicare','NIH – National Institutes of Health','FDA / CPIC (PGx Guidelines)','SMFM – Society for Maternal-Fetal Medicine','American Cancer Society','Federal Cancer Moonshot Initiative'].map(function(a){return'<div class="stat-box" style="font-size:12px">✓ '+a+'</div>';}).join('')+'</div></div>';
   document.getElementById('resourcesContent').innerHTML=html;
@@ -627,7 +652,55 @@ document.getElementById('casestudyContent').innerHTML='<h2 class="ph">📊 Case 
   document.getElementById('workflowContent').innerHTML=html;
 })();
 
+// ══════════════════════════════════════════════════════════════════
+// TRAINING VIDEOS — injected into relevant test & partner pages
+// ══════════════════════════════════════════════════════════════════
+(function(){
+  function vsrc(id){return 'https://player.vimeo.com/video/'+id+'?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479';}
+  function vidSection(color,heading,vids){
+    var h='<div style="background:#fff;border-radius:12px;padding:18px 20px;margin-top:16px;box-shadow:0 2px 8px rgba(0,0,0,.07);border-left:5px solid '+color+'"><div style="font-weight:800;color:'+color+';font-size:14px;margin-bottom:12px">🎥 '+heading+'</div>';
+    vids.forEach(function(v){h+='<div class="vid16"><iframe src="'+vsrc(v.id)+'" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="'+v.t+'"></iframe></div><div class="vid-cap">🎬 '+v.t+'</div>';});
+    return h+'</div>';
+  }
+  function appendTo(panelId,htmlStr){var el=document.getElementById(panelId);if(el)el.insertAdjacentHTML('beforeend',htmlStr);}
+
+  // ── Test Portfolio ──
+  appendTo('prevtest_panel_0',vidSection(P,'PrevenTest Training Videos',[
+    {id:'1207441221',t:'NCCN & Carelon PrevenTest Criteria'},
+    {id:'1207441042',t:'Understanding a Positive PrevenTest Report'}
+  ]));
+  appendTo('pgx_panel_0',vidSection(GN,'PGx Training Video',[
+    {id:'1207441262',t:'Mastering the PGx Report: A Clinician\'s Guide'}
+  ]));
+  appendTo('xenome_panel_0',vidSection(O,'Xenome WES Training Videos',[
+    {id:'1207441045',t:'Whole Exome Sequencing Explained'},
+    {id:'1207441041',t:'Xenome WES — Benefits for Your Practice'},
+    {id:'1207441043',t:'Read a Xenome WES Report Confidently'}
+  ]));
+
+  // ── Ways We Partner ──
+  appendTo('gts-overview',vidSection(T,'GTS Program Videos',[
+    {id:'1207441573',t:'Discover Three Tailored Ways to Partner with GeneID'},
+    {id:'1207827644',t:'Selling the GTS Model'},
+    {id:'1207441674',t:'Close Every Test in the GeneID Portfolio'}
+  ]));
+  appendTo('insights-overview',vidSection(P,'GeneID Insights Videos',[
+    {id:'1207441573',t:'Discover Three Tailored Ways to Partner with GeneID'},
+    {id:'1207810097',t:'Selling GeneID Insights'}
+  ]));
+  appendTo('sr-overview',vidSection(G,'Self-Referral Videos',[
+    {id:'1207441573',t:'Discover Three Tailored Ways to Partner with GeneID'},
+    {id:'1207810096',t:'Selling Test Kit Referrals'}
+  ]));
+
+  // ── HubSpot (operations) ──
+  appendTo('playbooksContent',vidSection(O,'HubSpot Workflow Video',[
+    {id:'1207441263',t:'Master the GeneID HubSpot Workflow'}
+  ]));
+})();
+
 // ── INIT ─────────────────────────────────────────────────────────
+(function(){var a=document.getElementById('brandLogo');if(a)a.src=LOGO;var b=document.getElementById('homeLogo');if(b)b.src=LOGO;})();
 showTab('home');
 </script>
 </body>
