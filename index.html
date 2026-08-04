@@ -348,6 +348,13 @@ table.bt td{border-color:var(--line)}
   <div class="nav-divider"></div>
 
   <div class="nav-section">
+    <span class="nav-section-label">Onboarding</span>
+    <button class="nav-item" onclick="showTab('onboarding')">📝 Sign-On &amp; DocuSign</button>
+  </div>
+
+  <div class="nav-divider"></div>
+
+  <div class="nav-section">
     <span class="nav-section-label">Pipeline &amp; HubSpot</span>
     <button class="nav-item" onclick="showTab('playbooks')">📋 Playbooks</button>
     <button class="nav-item" onclick="showTab('automations')">🤖 Stage Automations</button>
@@ -456,6 +463,7 @@ table.bt td{border-color:var(--line)}
 <div class="page" id="p-handbook"><div id="handbookContent"></div></div>
 <div class="page" id="p-resources"><div id="resourcesContent"></div></div>
 <div class="page" id="p-links"><div id="linksContent"></div></div>
+<div class="page" id="p-onboarding"><div id="onboardingContent"></div></div>
 
 <!-- CASE STUDIES & TEMPLATES -->
 <div class="page" id="p-casestudy"><div id="casestudyContent"></div></div>
@@ -1295,6 +1303,34 @@ document.getElementById('activeAccountsContent').innerHTML='<h2 class="ph">📈 
   html+='<div class="card" style="padding:14px 18px"><div class="pt"><span style="color:'+G+'">→</span><span><strong>Fax:</strong> (908) 791-5402</span></div><div class="pt"><span style="color:'+G+'">→</span><span><strong>Phone:</strong> (973) 284-7560</span></div><div class="pt"><span style="color:'+G+'">→</span><span><strong>Email:</strong> patient.support@geneidlab.com</span></div><div class="pt"><span style="color:'+G+'">→</span><span>Include: face sheet/demographics, insurance card (front & back), encounter notes with required verbiage</span></div></div>';
 
   document.getElementById('linksContent').innerHTML=html;
+})();
+
+/* ---- ONBOARDING / SIGN-ON ---- */
+(function(){
+  var DS='https://na4.docusign.net/Member/PowerFormSigning.aspx?env=na4&acct=8f6b44c4-c577-4f8a-8d67-e8ea5ea2f5ab&v=2&PowerFormId=';
+  function pt(color,txt){return '<div class="pt" style="margin-bottom:5px"><span style="color:'+color+';font-weight:700;flex-shrink:0">✓</span><span>'+txt+'</span></div>';}
+  function dsBtn(color,url,label){return '<a href="'+url+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:'+color+';color:#fff;font-weight:800;font-size:13.5px;padding:11px 18px;border-radius:9px;text-decoration:none">✍️ '+label+' ↗</a>';}
+  function card(color,icon,title,timeline,paperHtml,btnsHtml){
+    return '<div class="card" style="overflow:hidden;margin-bottom:14px"><div style="background:'+color+';padding:12px 18px;display:flex;align-items:center;gap:10px"><span style="font-size:20px">'+icon+'</span><span style="color:#fff;font-weight:800;font-size:15px">'+title+'</span><span style="margin-left:auto;background:rgba(255,255,255,.22);color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:12px;white-space:nowrap">'+timeline+'</span></div><div style="padding:16px 18px"><div style="font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#7a9a9a;margin-bottom:8px">Paperwork included</div><div style="margin-bottom:14px">'+paperHtml+'</div><div style="display:flex;flex-wrap:wrap;gap:9px">'+btnsHtml+'</div></div></div>';
+  }
+  var html='<h2 class="ph">📝 Sign-On &amp; Onboarding</h2><p class="sub-head">Once a provider says yes, send the DocuSign that matches the program. Each PowerForm opens with no login required — submit it and our team coordinates the go-live.</p>';
+  html+='<div class="card" style="padding:18px 22px;border-left:5px solid '+T+';margin-bottom:18px"><div style="font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:'+T+';margin-bottom:7px">💬 What to say</div><div style="font-size:14px;color:#2c4040;line-height:1.65">"For us to officially get GeneID in your practice, the next step is completing our onboarding paperwork and scheduling a brief onboarding call with my manager, who will run through some of the key information we discussed."</div></div>';
+  html+='<div style="font-weight:800;color:'+N+';font-size:15px;margin:6px 0 12px">👉 Send the DocuSign that matches the program</div>';
+  html+=card(T,'🏥','GTS In-Office Program','Live in 5–7 business days',
+    pt(T,'New Provider Enrollment Form')+pt(T,'Business Associate Agreement (BAA)')+pt(T,'Careviso BAA — prior-authorization partner'),
+    dsBtn(T,DS+'e8462e90-199b-4bb5-8654-af219c5075d2','GTS Onboarding Paperwork'));
+  html+=card(P,'🤖','GeneID Insights','Live in 10–14 business days',
+    pt(P,'New Provider Enrollment + BAA + Careviso BAA')+pt(P,'Software Order Form')+pt(P,'Software Agreement (12-month term, 90-day trial)')+pt(P,'End User License Agreement'),
+    dsBtn(P,DS+'65561931-565f-436a-9f9e-2f0b1c505afb','New Insights Account')+'<a href="'+DS+'d9e128b1-d83b-41b4-9200-6984a77951fd" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#fff;color:'+P+';border:2px solid '+P+';font-weight:800;font-size:13.5px;padding:9px 16px;border-radius:9px;text-decoration:none">➕ Existing GTS → Add Insights ↗</a>');
+  html+=card(G,'📦','Self-Referral Account','Live in 3 business days',
+    pt(G,'New Provider Enrollment Form')+pt(G,'Business Associate Agreement (BAA)')+pt(G,'Careviso BAA — prior-authorization partner'),
+    dsBtn(G,DS+'dc8e0d77-c199-401f-961d-9a4ea945e65e','Self-Referral Onboarding Paperwork'));
+  var steps=['Complete onboarding paperwork (DocuSign)','Brief onboarding call with management','Enrollment with Careviso for prior authorizations','Our team completes setup and verification','Go-live / workflow training (20–30 min) with the entire office team','Patient screening begins immediately'];
+  var stepsHtml='';
+  steps.forEach(function(s,i){var last=i===steps.length-1;stepsHtml+='<div style="display:flex;gap:12px;align-items:flex-start;'+(last?'':'padding-bottom:12px')+'"><span style="width:24px;height:24px;border-radius:50%;background:'+(last?GN:T)+';color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0">'+(i+1)+'</span><span style="font-size:13.5px;color:#2c4040;line-height:1.5;padding-top:2px">'+(last?'<strong style="color:'+GN+'">'+s+'</strong>':s)+'</span></div>';});
+  html+='<div class="card" style="padding:18px 22px;margin:4px 0 14px"><div style="font-weight:800;color:'+N+';font-size:15px;margin-bottom:14px">🔄 What happens next</div>'+stepsHtml+'</div>';
+  html+='<div class="card" style="padding:16px 20px;background:'+TL+';border:0"><div style="font-size:13.5px;color:#2c4040;line-height:1.6">⏱️ Most practices are fully live within <strong>5–7 business days</strong> of paperwork completion (Insights 10–14 days · Self-Referral as fast as 3 days). Offer to <strong>walk through the paperwork together</strong> if it helps.</div></div>';
+  document.getElementById('onboardingContent').innerHTML=html;
 })();
 
 // ══════════════════════════════════════════════════════════════════
